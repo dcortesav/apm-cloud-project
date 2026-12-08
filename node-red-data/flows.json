@@ -1516,7 +1516,7 @@
         "expiry": "",
         "broker": "9862802cb245b250",
         "x": 1420,
-        "y": 1720,
+        "y": 1820,
         "wires": []
     },
     {
@@ -1550,36 +1550,12 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 990,
-        "y": 1660,
+        "x": 910,
+        "y": 1740,
         "wires": [
             [
-                "585851214cef1adc"
-            ]
-        ]
-    },
-    {
-        "id": "585851214cef1adc",
-        "type": "trigger",
-        "z": "2602aba9d3968a1a",
-        "name": "",
-        "op1": "true",
-        "op2": "false",
-        "op1type": "bool",
-        "op2type": "bool",
-        "duration": "1000",
-        "extend": false,
-        "overrideDelay": false,
-        "units": "ms",
-        "reset": "",
-        "bytopic": "all",
-        "topic": "topic",
-        "outputs": 1,
-        "x": 1200,
-        "y": 1660,
-        "wires": [
-            [
-                "d91a57fa7b237923"
+                "686c1c785fee4450",
+                "8c357fe089776e0d"
             ]
         ]
     },
@@ -1600,7 +1576,7 @@
         "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "true",
+        "payload": "false",
         "payloadType": "bool",
         "topic": "topic",
         "topicType": "msg",
@@ -1615,32 +1591,7 @@
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
         "x": 980,
-        "y": 1720,
-        "wires": [
-            [
-                "26ce2f8e8afcb0fe"
-            ]
-        ]
-    },
-    {
-        "id": "26ce2f8e8afcb0fe",
-        "type": "trigger",
-        "z": "2602aba9d3968a1a",
-        "name": "",
-        "op1": "true",
-        "op2": "false",
-        "op1type": "bool",
-        "op2type": "bool",
-        "duration": "1000",
-        "extend": false,
-        "overrideDelay": false,
-        "units": "ms",
-        "reset": "",
-        "bytopic": "all",
-        "topic": "topic",
-        "outputs": 1,
-        "x": 1200,
-        "y": 1720,
+        "y": 1820,
         "wires": [
             [
                 "cb40f5759e16a24a"
@@ -1911,7 +1862,7 @@
         "type": "function",
         "z": "2602aba9d3968a1a",
         "name": "Inicializar config",
-        "func": "const recipes = [\n  { code: \"YB-200\", name: \"Yogurt bebible con fresa\", route: \"bags\", fillMl: 200, speedNominal: 30, speedRefTwin: 8, targetUnits: 3079, unitsPerBox: 120, flavor: \"Fresa\", presentation: \"Bolsa 200 ml\", fruit: \"Sin fruta\", sugarPct: 12 },\n  { code: \"YV-150\", name: \"Yogurt con fruta (mora)\", route: \"cups\", fillMl: 150, speedNominal: 45, speedRefTwin: 10, targetUnits: 4369, unitsPerBox: 24, flavor: \"Mora\", presentation: \"Vaso 150 ml\", fruit: \"Prep. fruta 8%\", sugarPct: 10 },\n  { code: \"YV-300\", name: \"Yogurt con trozos (melocotón)\", route: \"cups\", fillMl: 300, speedNominal: 35, speedRefTwin: 8, targetUnits: 2260, unitsPerBox: 20, flavor: \"Melocotón\", presentation: \"Vaso 300 ml\", fruit: \"Trozos 12%\", sugarPct: 9 }\n];\nglobal.set(\"recipes\", recipes);\nglobal.set(\"cfg\", { refRateBags: 8, refRateCups: 10, qualityPct: 97 });\nglobal.set(\"sig\", {});\nglobal.set(\"rates\", {});\nglobal.set(\"live\", { runFrac: 0, perfRatio: 0, lastTs: Date.now() });\nglobal.set(\"quality\", { value: 90, target: 90, targetTs: 0, nextIn: 20000 });\nglobal.set(\"activeRecipe\", null);\nglobal.set(\"activeRoute\", null);\nglobal.set(\"activeTarget\", null);\nglobal.set(\"selectedRecipe\", null);\nglobal.set(\"recipeTarget\", null);\nglobal.set(\"batch\", null);\nglobal.set(\"batchArmed\", false);\nglobal.set(\"prevRouteOn\", false);\nglobal.set(\"alarmState\", {});\nglobal.set(\"alarmLog\", []);\nglobal.set(\"lastOee\", null);\nglobal.set(\"lastOeeWrite\", 0);\n// vista por defecto: sin receta aplicada -> ocultar los grupos de ambas máquinas\nreturn { payload: { groups: { hide: [\"f1a74475f7e5e56a\", \"dee20ceb489a3a7a\"] } } };\n",
+        "func": "const recipes = [\n  { code: \"YB-200\", name: \"Yogurt bebible con fresa\", route: \"bags\", fillMl: 200, speedNominal: 30, speedRefTwin: 8, targetUnits: 3079, unitsPerBox: 120, flavor: \"Fresa\", presentation: \"Bolsa 200 ml\", fruit: \"Sin fruta\", sugarPct: 12 },\n  { code: \"YV-150\", name: \"Yogurt con fruta (mora)\", route: \"cups\", fillMl: 150, speedNominal: 45, speedRefTwin: 5, targetUnits: 4369, unitsPerBox: 24, flavor: \"Mora\", presentation: \"Vaso 150 ml\", fruit: \"Prep. fruta 8%\", sugarPct: 10 },\n  { code: \"YV-300\", name: \"Yogurt con trozos (melocotón)\", route: \"cups\", fillMl: 300, speedNominal: 35, speedRefTwin: 5, targetUnits: 2260, unitsPerBox: 20, flavor: \"Melocotón\", presentation: \"Vaso 300 ml\", fruit: \"Trozos 12%\", sugarPct: 9 }\n];\nglobal.set(\"recipes\", recipes);\nglobal.set(\"cfg\", { refRateBags: 8, refRateCups: 10, qualityPct: 97 });\nglobal.set(\"sig\", {});\nglobal.set(\"rates\", {});\nglobal.set(\"live\", { runFrac: 0, perfRatio: 0, lastTs: Date.now() });\nglobal.set(\"quality\", { value: 90, target: 90, targetTs: 0, nextIn: 20000 });\nglobal.set(\"activeRecipe\", null);\nglobal.set(\"activeRoute\", null);\nglobal.set(\"activeTarget\", null);\nglobal.set(\"selectedRecipe\", null);\nglobal.set(\"recipeTarget\", null);\nglobal.set(\"batch\", null);\nglobal.set(\"batchArmed\", false);\nglobal.set(\"prevRouteOn\", false);\nglobal.set(\"alarmState\", {});\nglobal.set(\"alarmLog\", []);\nglobal.set(\"lastOee\", null);\nglobal.set(\"lastOeeWrite\", 0);\n// vista por defecto: sin receta aplicada -> ocultar los grupos de ambas máquinas\nreturn { payload: { groups: { hide: [\"f1a74475f7e5e56a\", \"dee20ceb489a3a7a\"] } } };\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -3432,8 +3383,8 @@
         "id": "rec_meta_form0001",
         "type": "ui-form",
         "z": "2602aba9d3968a1a",
-        "group": "grp_recipe_sel001",
         "name": "Meta y aplicar",
+        "group": "grp_recipe_sel001",
         "label": "Objetivo del lote",
         "order": 2,
         "width": 6,
@@ -3465,6 +3416,49 @@
         "wires": [
             [
                 "recipe_apply_fn01"
+            ]
+        ]
+    },
+    {
+        "id": "8c357fe089776e0d",
+        "type": "mqtt out",
+        "z": "2602aba9d3968a1a",
+        "name": "Inicio Caja RobotStudio",
+        "topic": "/NX-out/CV_3/final_de_carrera",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9862802cb245b250",
+        "x": 1410,
+        "y": 1740,
+        "wires": []
+    },
+    {
+        "id": "686c1c785fee4450",
+        "type": "delay",
+        "z": "2602aba9d3968a1a",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1040,
+        "y": 1660,
+        "wires": [
+            [
+                "d91a57fa7b237923"
             ]
         ]
     }
